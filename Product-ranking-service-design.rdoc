@@ -18,11 +18,11 @@ Number of categories 1000
 
 === Low level design
 
- ((*Design for the map reduce component*))
+((* Design for the map reduce component*))
 
- ((*Design for the top selling products API*))
+ Design for the top selling products API
 
- ((*Rest API endpoint*))
+ Rest API endpoint
       URL :- `/v1/category/{categoryId}?limit={k}&start={start}&end={end}`
        k is the number of products requested, Optional and defaults to 20
        end is the end time for which the summary is needed. It defaults to the current timestamp's last hour.e.g if the time is 20:36, it defaults to 20:00
