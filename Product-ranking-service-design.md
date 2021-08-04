@@ -23,9 +23,9 @@ Number of categories 1000
 * Design for the top selling products API
 * Rest API endpoint
  URL :- /v1/category/{categoryId}?limit={k}&start={start}&end={end}
-> > > k is the number of products requested, Optional and defaults to 20
-> > > end is the end time for which the summary is needed. It defaults to the current timestamp's last hour.e.g if the time is 20:36, it defaults to 20:00
-> > > start is the time from which the summary is needed, Optional and defaults to (end - 24 hrs)
+1. > > > k is the number of products requested, Optional and defaults to 20
+1. > > > end is the end time for which the summary is needed. It defaults to the current timestamp's last hour.e.g if the time is 20:36, it defaults to 20:00
+1. > > > start is the time from which the summary is needed, Optional and defaults to (end - 24 hrs)
  HTTP Method :- GET
  HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
 
