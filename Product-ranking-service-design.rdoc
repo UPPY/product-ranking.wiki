@@ -5,7 +5,7 @@ API to return the top K best selling products by category in a given time range 
 === Assumptions
 
 1. The hourly feed is available at a given dropbox location and the generation of that sales feed is beyond the scope of this design. It is assumed that the ((*sales feed is raw and does not include any summarisation/aggregation*)) before the feed is generated.
-  The assumed schema for sales feed is :-`Product Id, Transaction time stamp`
+  The assumed schema for sales feed is :-`Product Id, category id, Transaction time stamp, price, name, city, state, country, payment mode`
 2. The start time and end time need to have precision of hour. i.e start/time time can be 03-08-2021T14:00:00TZ and if it has minutes/seconds, will be rounded off to nearest hour.
 3. The maximum period for which the information can be queried is 1 year (The non functional requirements for the API can be met for the range of an year and anything beyond that can be report generation)
 
@@ -14,13 +14,13 @@ API to return the top K best selling products by category in a given time range 
 Number of products 100 Million
 Number of categories 1000
 Total sales = 1Billion per month ~ 1.4 million transactions per hour.
-Assuming the sales feed content to have product id (18 alpha numeric to allow for future product growth) and timestamp (ISO format ~ 30 bytes), the size of each record will be 48 bytes.
-The total size of the file is 48 * 1.4 * 10^6 ~ 65 MB
+Assuming the sales feed content to have the schema defined above, the size of each record will be ~ 256 bytes.
+The total size of the file is 256 * 1.4 * 10^6 ~ 340 MB
 
 === High level design
 
-Since all the sales feed files are already timestamped and part of drop box (A distributed file storage service), the storage aspect is covered. 
 The goal is now to derive the top ranked products by category using ((*map reduce*))
+The number of 
 
 
 === Low level design
@@ -30,12 +30,9 @@ Design for the map reduce component
 Design for the top selling products API
 
 ((*Rest API endpoint*))
-((*URL*)) :- `/v1/category/{categoryId}/products?limit={k}&start={start}&end={end}`
+((*URL*)) :- `/v1/category/{categoryId}/products?limit={k}`
 
 k is the number of products requested, Optional and defaults to 20
-end is the end time for which the summary is needed. It defaults to the current timestamp's last hour.e.g if the time is 20:36, it defaults to 20:00
-
-start is the time from which the summary is needed, Optional and defaults to (end - 24 hrs)
 
 ((*HTTP Method*)) :- GET
 
