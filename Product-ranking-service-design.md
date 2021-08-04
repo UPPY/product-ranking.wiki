@@ -29,7 +29,7 @@ Number of categories 1000
     * HTTP Method :- GET
     * HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
     * Sample response :- 
-    `{
+    `{\n
 "page" : 1,<br/>
 "pageSize" : 20,<br/>
 "totalCount": 1068,<br/>
