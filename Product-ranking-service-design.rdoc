@@ -30,7 +30,7 @@ Rest API endpoint
       HTTP Method :- GET
       HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
       Sample response :- 
-    `{ "page" : 1,"pageSize" : 20,"totalCount": 1068,
+      { "page" : 1,"pageSize" : 20,"totalCount": 1068,
        "items": [
         {
          "productId": "XXXXX",
@@ -43,6 +43,6 @@ Rest API endpoint
        "totalSales": 263
      },
     ...]
-    }`
+    }
 
 
