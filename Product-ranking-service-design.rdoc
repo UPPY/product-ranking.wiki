@@ -22,7 +22,7 @@ Design for the map reduce component
 
 Design for the top selling products API
 
-Rest API endpoint
+((*Rest API endpoint*))
 ((*URL*)) :- `/v1/category/{categoryId}?limit={k}&start={start}&end={end}`
 
 k is the number of products requested, Optional and defaults to 20
