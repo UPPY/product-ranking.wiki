@@ -30,22 +30,22 @@ Number of categories 1000
     * HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
     * Sample response :- 
     `{
-"page" : 1,
-"pageSize" : 20,
-"totalCount": 1068,
-"items": [
- {
-  "productId": "XXXXX",
-  "name": "test prod1",
-  "totalSales": 297
- },
- {
-  "productId": "YYYYY",
-  "name": "test prod2",
-  "totalSales": 263
- },
- ...
-]
+"page" : 1,<br/>
+"pageSize" : 20,<br/>
+"totalCount": 1068,<br/>
+"items": [<br/>
+ {<br/>
+  "productId": "XXXXX",<br/>
+  "name": "test prod1",<br/>
+  "totalSales": 297<br/>
+ },<br/>
+ {<br/>
+  "productId": "YYYYY",<br/>
+  "name": "test prod2",<br/>
+  "totalSales": 263<br/>
+ },<br/>
+ ...<br/>
+]<br/>
      }`
 
 
