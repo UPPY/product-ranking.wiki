@@ -28,7 +28,7 @@ The total size of the file is 256 * 1.4 * 10^6 ~ 340 MB
 
 The below is the data flow diagram that outlines the various components and their interactions.
 
-
+![](https://lucid.app/lucidchart/74022f61-9f19-4c73-b85e-e8f47935166c/view?page=0_0#)
 === Low level design
 
 Design for the map reduce component
