@@ -19,8 +19,14 @@ The total size of the file is 256 * 1.4 * 10^6 ~ 340 MB
 
 === High level design
 
-The goal is now to derive the top ranked products by category using ((*map reduce*))
-The number of 
+(1) The goal is now to derive the top ranked products by category using ((*map reduce*)).
+(2) The sales feed file needs to be pulled in to a distributed file system like Hadoop and Map reduce jobs can summarise the feed to generate the count of number of sales per product.
+(3) The generated summary can be pushed to a distributed messaging Queue like Kafka, where multiple consumer groups can perform different kind of activities on the result.
+(4) One of the consumer groups can build a distributed cache using Redis or Memcache that will be leveraged by the API
+(5) The top selling products API can be hosted as a Microservice in any managed Kubernetes instance like Openshift, Azure/AWS Kubernetes engine or cloud foundry etc. This allows us to auto scale the number of service instances (pods) as per load characteristics.
+(6) The API reads content from Redis cache. The cache is organised as key value with the category being the key and sorted set of product by count as value. The API performs a constant time lookup of the items
+
+The below is the data flow diagram that outlines the various components and their interactions.
 
 
 === Low level design
