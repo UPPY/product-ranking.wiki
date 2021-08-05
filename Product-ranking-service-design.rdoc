@@ -80,3 +80,25 @@ Database schema :--
    "count" : 34,
    "time" : "2021-08-03T15:00:00"
  }
+Technology choices :--
+1. The top products API and caching services can be run as Microservices in any app hosting framework like K8S. This ensures high availability and horizontal autoscaling
+2. HDFS can be used as the distributed file system and map reduce can run on the files in this file system. This allows us to change the number of nodes for running mappers and reducers affectively matching the required throughput under varying load characteristics.
+3. REDIS can be used as distributed cache suitable configuration for replica count.
+4. Mongo DB can be used to model the product and its categories, vendors, pricing, inventory etc.
+
+Additional aspects :--
+
+1. Monitoring and debug : The API services can be integrated with ELK stack. All the logs can be configured to flow to Elastic and can be queried through KIBANA/GRAFANA
+2. Can be integrated with Azure application insights or prometheus kind of framework to monitor the health of the individual services. With prometheus we can configure alerts when the application crashes or fails health/readiness/liveness checks over a given threshold.
+
+Integration with vendor applications :--
+
+PUSH :--
+We can allow each vendor to register a web hook with the system. The web hook can be invoked periodically whenever new sales ranking summary is available. The response can be of transfer encoding : chunked to allow for the client to read the content.
+This would need a notification service that knows how to read the feed and group it by vendors.
+The web hook details for the vendors can be stored in RDBMS.
+
+PULL :--
+We can expose an API that returns the products ordered by sales for a given vendor. This can be useful for cases where the vendors have applications that are hosted on premise. 
+For this we would need the info to be stored in a document stored as mentioned in database schema point(4)
+
