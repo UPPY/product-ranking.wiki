@@ -28,13 +28,13 @@ The total size of the file is 256 * 1.4 * 10^6 ~ 340 MB
 
 The below is the data flow diagram that outlines the various components and their interactions.
 
-https://github.com/UPPY/product-ranking/blob/main/DataFlowAndArchitecture.svg
+https://github.com/UPPY/product-ranking/blob/main/DataFlowAndArchitecture-2.svg
 
 === Low level design
 
- Design for the map reduce component
+Design for the map reduce component
 
-The link for LLD for this component is shown here. https://github.com/UPPY/product-ranking/blob/main/MapReduceComponentLLD.svg
+The link for LLD for this component is shown here. https://github.com/UPPY/product-ranking/blob/main/MapReduceComponentLLD-2.svg
 
  * Mapper reads each line of the input and generate a frequency map of product id and count as 1
  * The reducer generates a final map of product and number of sales
@@ -42,27 +42,29 @@ The link for LLD for this component is shown here. https://github.com/UPPY/produ
 
 Design for the top selling products API
 
-Rest API endpoint
- URL :- `/v1/category/{categoryId}/products?limit={k}`
- k is the number of products requested, Optional and defaults to 20
- HTTP Method :- GET
- HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
- Sample response :- 
- { "page" : 1,
- "pageSize" : 20,
- "totalCount": 1068,
- "items": [
- {
- "productId": "XXXXX",
- "name": "test prod1",
- "totalSales": 297
- },
- {
- "productId": "YYYYY",
- "name": "test prod2",
- "totalSales": 263
- },
- ...]
- }
+The link for LLD for this component is shown here. https://github.com/UPPY/product-ranking/blob/main/TopProductsAPILLD.svg
+
+ Rest API endpoint
+  URL :- `/v1/category/{categoryId}/products?limit={k}`
+  k is the number of products requested, Optional and defaults to 20
+  HTTP Method :- GET
+  HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
+  Sample response :- 
+  { "page" : 1,
+  "pageSize" : 20,
+  "totalCount": 1068,
+  "items": [
+  {
+  "productId": "XXXXX",
+  "name": "test prod1",
+  "totalSales": 297
+  },
+  {
+  "productId": "YYYYY",
+  "name": "test prod2",
+  "totalSales": 263
+  },
+  ...]
+  }
 
 
