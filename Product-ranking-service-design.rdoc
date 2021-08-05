@@ -28,7 +28,8 @@ The total size of the file is 256 * 1.4 * 10^6 ~ 340 MB
 
 The below is the data flow diagram that outlines the various components and their interactions.
 
-![](https://github.com/UPPY/product-ranking/blob/main/DataFlowAndDeployment.svg)
+https://github.com/UPPY/product-ranking/blob/main/DataFlowAndArchitecture.svg
+
 === Low level design
 
 Design for the map reduce component
