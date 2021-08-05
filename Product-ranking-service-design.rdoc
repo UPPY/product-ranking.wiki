@@ -34,9 +34,9 @@ https://github.com/UPPY/product-ranking/blob/main/DataFlowAndArchitecture.svg
 
 1. Design for the map reduce component
 
-Mapper reads each line of the input and generate a frequency map of product id and count as 1
+* Mapper reads each line of the input and generate a frequency map of product id and count as 1
 
-The reducer generates a final map of product and number of sales
+* The reducer generates a final map of product and number of sales
 
 2. Design for the top selling products API
 
