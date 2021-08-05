@@ -67,4 +67,16 @@ The link for LLD for this component is shown here. https://github.com/UPPY/produ
   ...]
   }
 
-
+Database schema :--
+1. The API itself can be served out of cache. However if the products increase or if need arises to support querying by different criterion it is preferable to have cache that writes through to a data store.
+2. While document db like Mongo offers better flexibility for  product catalogue, a key value store like dynamodb or Azure table store may be more beneficial to support querying around product ranking with low latency.
+3. However if there are requirements around aggregation, key value stores might not have it out of the box.
+4. Based on above considerations if there needs to be a persistent storage, in document db, the records would look like below
+ {
+   "_itemid": "P123_2021-08-03T15:00:00", // Product with time stamp
+   "productId": "p123"
+   "category" : ["monitors","electronics"]
+   "vendor" : "SP Enterprises",
+   "count" : 34,
+   "time" : "2021-08-03T15:00:00"
+ }
