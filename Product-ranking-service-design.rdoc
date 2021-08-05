@@ -36,6 +36,8 @@ https://github.com/UPPY/product-ranking/blob/main/DataFlowAndArchitecture.svg
 
  * Mapper reads each line of the input and generate a frequency map of product id and count as 1
  * The reducer generates a final map of product and number of sales
+ * The output writer of the reducer is configured to write content to a caching service. This service builds the cache as well as persists the content to a NoSQL document database. The content stored in database will be a new record for each product for the hourly sales.
+ * The link for LLD for this component is shown here. 
 
 Design for the top selling products API
 
@@ -44,24 +46,22 @@ Rest API endpoint
  k is the number of products requested, Optional and defaults to 20
  HTTP Method :- GET
  HTTP Headers :- Authorisation : `Bearer token or Api key` and Content-Type : `application/json`
-
-Sample response :- 
-
-{ "page" : 1,
-"pageSize" : 20,
-"totalCount": 1068,
-"items": [
-{
-"productId": "XXXXX",
-"name": "test prod1",
-"totalSales": 297
-},
-{
-"productId": "YYYYY",
-"name": "test prod2",
-"totalSales": 263
-},
-...]
-}
+ Sample response :- 
+ { "page" : 1,
+ "pageSize" : 20,
+ "totalCount": 1068,
+ "items": [
+ {
+ "productId": "XXXXX",
+ "name": "test prod1",
+ "totalSales": 297
+ },
+ {
+ "productId": "YYYYY",
+ "name": "test prod2",
+ "totalSales": 263
+ },
+ ...]
+ }
 
 
